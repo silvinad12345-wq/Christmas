@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Team E2E & BAT — Merry Christmas & Happy New Year</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Cinzel+Decorative:wght@700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #020d1f;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 20px 80px;
+    font-family: 'Mountains of Christmas', serif;
+    overflow-x: hidden;
+  }
+
+  /* ══════════════════════════════
+     TOP BANNER
+  ══════════════════════════════ */
+  .banner {
+    width: 100%;
+    text-align: center;
+    padding: 28px 20px 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .banner-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 4vw, 2.6rem);
+    background: linear-gradient(90deg, #ff4444, #ffd700, #ff4444, #ffd700);
+    background-size: 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 4s linear infinite;
+    letter-spacing: 3px;
+    line-height: 1.3;
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .banner-sub {
+    color: #a8d8a0;
+    font-size: 1.3rem;
+    margin-top: 6px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(168,216,160,0.6);
+  }
+
+  /* Decorative tinsel row */
+  .tinsel {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    margin: 10px 0 4px;
+    flex-wrap: wrap;
+  }
+  .tinsel span {
+    font-size: 1.3rem;
+    animation: sway var(--s) ease-in-out infinite var(--sd);
+  }
+  @keyframes sway {
+    0%,100% { transform: rotate(-8deg); }
+    50%      { transform: rotate(8deg); }
+  }
+
+  /* ══════════════════════════════
+     TEAM NOTE
+  ══════════════════════════════ */
+  .team-note {
+    position: relative;
+    z-index: 2;
+    margin: 18px auto 24px;
+    padding: 14px 36px;
+    background: linear-gradient(135deg, rgba(139,0,0,0.6), rgba(180,0,0,0.4));
+    border: 2px solid #ffd700;
+    border-radius: 50px;
+    box-shadow: 0 0 30px rgba(255,215,0,0.25), inset 0 0 20px rgba(255,0,0,0.1);
+    text-align: center;
+  }
+
+  .team-note p {
+    color: #fff;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255,215,0,0.6);
+  }
+
+  .team-note p span {
+    color: #ffd700;
+    font-size: 1.7rem;
+    font-weight: 700;
+  }
+
+  /* ══════════════════════════════
+     TREE
+  ══════════════════════════════ */
+  .star {
+    font-size: 3.8rem;
+    line-height: 1;
+    filter: drop-shadow(0 0 14px #ffd700) drop-shadow(0 0 28px #ffa500);
+    animation: pulse 2s ease-in-out infinite;
+    display: block;
+    text-align: center;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 14px #ffd700) drop-shadow(0 0 28px #ffa500); }
+    50%       { transform: scale(1.2); filter: drop-shadow(0 0 26px #fff)    drop-shadow(0 0 52px #ffd700); }
+  }
+
+  .tier {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .photo {
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 3px solid #2d5a1b;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5), 0 0 8px rgba(0,180,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    background: #1a3a0a;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .photo:hover {
+    transform: scale(1.1) translateY(-6px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 24px rgba(255,215,0,0.6);
+    z-index: 100;
+    border-color: #ffd700;
+  }
+
+  .photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Square sizes per tier */
+  .tier-1 .photo { width: 130px; height: 130px; }
+  .tier-2 .photo { width: 130px; height: 130px; }
+  .tier-3 .photo { width: 110px; height: 110px; }
+  .tier-4 .photo { width: 120px; height: 120px; }
+  .tier-5 .photo { width: 120px; height: 120px; }
+
+  /* Trunk */
+  .trunk {
+    width: 100px;
+    height: 60px;
+    background: linear-gradient(to bottom, #5c3317, #3b1f0a);
+    border-radius: 4px 4px 8px 8px;
+    margin-top: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  }
+
+  /* Presents under the tree */
+  .presents {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 2rem;
+    animation: presentBounce 3s ease-in-out infinite;
+  }
+  @keyframes presentBounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .tree-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ══════════════════════════════
+     FOOTER / NEW YEAR BANNER
+  ══════════════════════════════ */
+  .footer-banner {
+    margin-top: 40px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .footer-banner .ny-text {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.2rem, 3.5vw, 2.2rem);
+    color: #ffd700;
+    text-shadow: 0 0 20px #ffd700, 0 0 40px #ff8c00;
+    letter-spacing: 4px;
+    animation: glow 2.5s ease-in-out infinite;
+  }
+
+  @keyframes glow {
+    0%,100% { text-shadow: 0 0 20px #ffd700, 0 0 40px #ff8c00; }
+    50%      { text-shadow: 0 0 40px #fff,    0 0 80px #ffd700, 0 0 120px #ff8c00; }
+  }
+
+  .footer-banner .fireworks {
+    font-size: 2.4rem;
+    margin-top: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .fireworks span {
+    animation: fwPop var(--d) ease-in-out infinite var(--delay);
+  }
+  @keyframes fwPop {
+    0%,100% { transform: scale(1);   opacity: 0.7; }
+    50%      { transform: scale(1.4); opacity: 1; }
+  }
+
+  .wish-text {
+    color: #c8f0c0;
+    font-size: 1.15rem;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 8px rgba(200,240,192,0.5);
+  }
+
+  /* ══════════════════════════════
+     FORTUNE MODAL
+  ══════════════════════════════ */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: linear-gradient(160deg, #0d2b0d 0%, #0a1628 55%, #1a0a2e 100%);
+    border: 2px solid #ffd700;
+    border-radius: 24px;
+    padding: 36px 36px 32px;
+    max-width: 560px;
+    width: 94%;
+    text-align: center;
+    box-shadow: 0 0 70px rgba(255,215,0,0.35), 0 0 140px rgba(255,100,0,0.12);
+    position: relative;
+    animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.55); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+  }
+
+  /* Large square photo with rounded corners */
+  .modal-photo {
+    width: 240px;
+    height: 240px;
+    border-radius: 16px;
+    object-fit: cover;
+    object-position: center top;
+    border: 4px solid #ffd700;
+    box-shadow: 0 0 30px rgba(255,215,0,0.5), 0 8px 32px rgba(0,0,0,0.6);
+    margin-bottom: 20px;
+  }
+
+  .modal-emoji { font-size: 2.6rem; margin-bottom: 6px; display: block; }
+
+  .modal-fortune {
+    color: #fff;
+    font-size: 1.08rem;
+    line-height: 1.7;
+    margin-bottom: 26px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    font-family: sans-serif;
+    max-width: 440px;
+  }
+
+  .modal-fortune strong {
+    color: #ffd700;
+    font-size: 1.3rem;
+    display: block;
+    margin-bottom: 10px;
+    font-family: 'Mountains of Christmas', serif;
+    letter-spacing: 1px;
+  }
+
+  .modal-close {
+    background: linear-gradient(135deg, #c8960c, #ffd700);
+    color: #0a1628;
+    border: none;
+    border-radius: 30px;
+    padding: 11px 36px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Mountains of Christmas', serif;
+    letter-spacing: 1px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .modal-close:hover {
+    transform: scale(1.07);
+    box-shadow: 0 4px 18px rgba(255,215,0,0.6);
+  }
+
+  .modal-stars {
+    color: #ffd700;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    letter-spacing: 5px;
+  }
+
+  /* ══════════════════════════════
+     BACKGROUND EFFECTS
+  ══════════════════════════════ */
+  .lights {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .light {
+    position: absolute;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite var(--delay);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.7); }
+    50%       { opacity: 1;   transform: scale(1.5); }
+  }
+
+  .snowflake {
+    position: fixed;
+    top: -30px;
+    color: #fff;
+    animation: fall linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ground snow */
+  .snow-ground {
+    position: fixed;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(to top, rgba(220,240,255,0.18), transparent);
+    pointer-events: none;
+    z-index: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background effects -->
+<div class="lights" id="lights"></div>
+<div class="snow-ground"></div>
+
+<!-- Top Banner -->
+<div class="banner">
+  <div class="banner-title">🎄 Merry Christmas 🎄</div>
+  <div class="banner-sub">Wishing you joy, warmth &amp; wonder</div>
+  <div class="tinsel" id="tinsel"></div>
+</div>
+
+<!-- Team Note -->
+<div class="team-note">
+  <p>✨ With love from &nbsp;<span>Team E2E and BAT</span> &nbsp;✨</p>
+</div>
+
+<!-- Christmas Tree -->
+<div class="tree-wrapper">
+  <div class="star">⭐</div>
+  <div class="tier tier-1" id="tier1"></div>
+  <div class="tier tier-2" id="tier2"></div>
+  <div class="tier tier-3" id="tier3"></div>
+  <div class="tier tier-4" id="tier4"></div>
+  <div class="tier tier-5" id="tier5"></div>
+  <div class="trunk"></div>
+  <div class="presents">🎁 🎀 🎁 🎀 🎁</div>
+</div>
+
+<!-- New Year Footer -->
+<div class="footer-banner">
+  <div class="ny-text">🥂 Happy New Year 2026 🥂</div>
+  <div class="fireworks" id="fireworks"></div>
+  <div class="wish-text">May every day of the new year bring you something wonderful 🌟</div>
+</div>
+
+<!-- Fortune Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <img class="modal-photo" id="modalPhoto" src="" alt="">
+    <div class="modal-stars">★ ★ ★ ★ ★</div>
+    <span class="modal-emoji" id="modalEmoji"></span>
+    <div class="modal-fortune" id="modalFortune"></div>
+    <button class="modal-close" onclick="closeModal()">✨ Spread the Joy</button>
+  </div>
+</div>
+
+<script>
+  const fortunes = {
+    "Manager - Top.png": {
+      emoji: "👑",
+      title: "Leader of the Year",
+      message: "Your vision lights the way for everyone around you. This Christmas, the stars align in your favour — expect breakthroughs, well-deserved recognition, and a new year filled with victories that match your ambition. The best chapter of your story starts now."
+    },
+    "div - tier 2.png": {
+      emoji: "🚀",
+      title: "Rising Star",
+      message: "Great things are quietly building in your corner of the world. This festive season brings a spark of inspiration that will ignite your biggest goal yet. Trust the process, stay bold, and watch how far your efforts carry you in the year ahead."
+    },
+    "DS - tier 2.png": {
+      emoji: "💡",
+      title: "Master of Ideas",
+      message: "Your mind is your greatest gift. This Christmas, the universe rewards your curiosity and creativity with an opportunity you didn't see coming. Say yes to it. The data you've been reading all year? It's about to tell a very exciting story — yours."
+    },
+    "Tier 2.png": {
+      emoji: "🌟",
+      title: "Unstoppable Force",
+      message: "Every challenge you've faced this year was training for what's next. The festive season brings rest, renewal, and a quiet confidence that will carry you through extraordinary milestones. You are exactly where you need to be — and the best is still ahead."
+    },
+    "hem tier 3.png": {
+      emoji: "🎯",
+      title: "Bullseye Energy",
+      message: "Precision, passion, and persistence — that's your formula. This Christmas fortune says: your aim is true. A goal you've been working toward will finally click into place. Celebrate every small win this season; they are the foundation of something remarkable."
+    },
+    "soniya tier 3.png": {
+      emoji: "🌸",
+      title: "Bloom in Full",
+      message: "Like a flower that finds sunlight through any obstacle, your resilience this year has been beautiful to witness. This Christmas, joy comes to you in unexpected forms — through laughter, connection, and a surprise that makes your heart sing. You deserve every bit of it."
+    },
+    "file_0000000034a881fa9271228403981979.png": {
+      emoji: "🏆",
+      title: "Champion Ahead",
+      message: "The effort you quietly put in every single day does not go unnoticed. This Christmas brings a golden moment of recognition — your season of winning has officially begun. Walk into the new year with your head high; your trophy shelf is about to get crowded."
+    },
+    "file_0000000039cc821180528e3266e9367b.png": {
+      emoji: "🎁",
+      title: "Gifted in Every Way",
+      message: "Your talents are more powerful than you realise. This festive fortune whispers: someone important has taken notice. A door you've been hoping would open is about to swing wide. Step through it without hesitation — wonderful things wait on the other side."
+    },
+    "file_000000004aa88211ab2e09be48269987.png": {
+      emoji: "☀️",
+      title: "Sunshine Everywhere",
+      message: "Your warmth and positivity are a gift to everyone you meet. This Christmas, the energy you've given out returns to you tenfold — in joy, in abundance, and in love. The new year has your name written on its very best moments."
+    },
+    "file_0000000063d082118c1cbd7de32c6d6a.png": {
+      emoji: "🦋",
+      title: "Beautiful Transformation",
+      message: "Change has been your companion this year, and you have handled it with incredible grace. This Christmas marks the end of your chrysalis stage. The new year brings you into full flight — freedom, colour, and a life that feels exactly like it was meant for you."
+    },
+    "file_0000000068cc82118fd31b9075696c98.png": {
+      emoji: "⚡",
+      title: "Electric Energy",
+      message: "You carry a rare kind of energy that sparks life into every room you enter. This Christmas fortune is clear: your breakthrough moment is close — closer than you think. Stay charged, stay bold, and trust the electricity of your own potential."
+    },
+    "file_0000000076508211973a2466c126ad17.png": {
+      emoji: "🌊",
+      title: "Flow State Incoming",
+      message: "This season invites you to release what no longer serves you and ride the wave of what's truly meant for you. A fresh current of opportunity is heading your way. Dive in with confidence — your best, most effortless chapter is about to begin."
+    },
+    "file_000000007a3481faa7ae3e18ee6ddf64.png": {
+      emoji: "🎶",
+      title: "In Perfect Harmony",
+      message: "Life has a rhythm, and right now yours is perfectly in tune. This Christmas, connections deepen, ideas resonate, and something you've been composing in your heart finally finds its melody. The new year will be your greatest performance yet."
+    },
+    "file_000000009a0c8211ad93219d12ce7ec9.png": {
+      emoji: "🔥",
+      title: "On Fire",
+      message: "The passion you bring to your work and relationships is rare and powerful. This Christmas, that fire attracts the right people, the right moments, and the right rewards. Keep burning bright — the new year has fuel waiting for every dream you hold."
+    },
+    "file_000000009fac82118895c32b93be2cd2.png": {
+      emoji: "🌙",
+      title: "Magic After Dark",
+      message: "Some of the best ideas arrive quietly at midnight. Your thoughtful, reflective nature is a superpower. This Christmas fortune says: the idea you've been nurturing in the quiet moments is ready to shine. Share it with the world — it will light up more lives than you know."
+    },
+    "file_00000000b9e08211b800bf6060074a6e.png": {
+      emoji: "🍀",
+      title: "Fortune Favours You",
+      message: "Luck has a way of finding those who are prepared, and you have put in the work. This Christmas, a fortunate turn of events lands exactly when you need it most. Embrace the unexpected — it comes bearing gifts far greater than you imagined."
+    },
+    "file_00000000d868821195228e942771baff.png": {
+      emoji: "💎",
+      title: "Rare and Precious",
+      message: "Like a diamond, your value only increases under pressure. This year has polished you in ways you are just beginning to appreciate. This Christmas, let yourself be celebrated — your brilliance deserves to be seen, and the new year is ready to showcase it."
+    },
+    "file_00000000d8c081faa13279c069892194.png": {
+      emoji: "🌈",
+      title: "Colour Your World",
+      message: "After every storm, you show up with colour and creativity. This Christmas, your unique perspective opens doors that logic alone never could. A vivid, joyful chapter is beginning — paint it exactly as you've always dreamed."
+    },
+    "file_00000000fae882118a82214b1fc9185f.png": {
+      emoji: "🕊️",
+      title: "Peace and Prosperity",
+      message: "You have earned a season of calm, clarity, and deep satisfaction. This Christmas fortune brings you peace in every corner of your life — in your work, your heart, and your home. Step into the new year unburdened and wide open to all the wonderful things it carries for you."
+    }
+  };
+
+  const tiers = {
+    tier1: ["Manager - Top.png"],
+    tier2: ["div - tier 2.png", "DS - tier 2.png", "Tier 2.png"],
+    tier3: [
+      "hem tier 3.png",
+      "soniya tier 3.png",
+      "file_0000000034a881fa9271228403981979.png",
+      "file_0000000039cc821180528e3266e9367b.png"
+    ],
+    tier4: [
+      "file_000000004aa88211ab2e09be48269987.png",
+      "file_0000000063d082118c1cbd7de32c6d6a.png",
+      "file_0000000068cc82118fd31b9075696c98.png",
+      "file_0000000076508211973a2466c126ad17.png",
+      "file_000000007a3481faa7ae3e18ee6ddf64.png"
+    ],
+    tier5: [
+      "file_000000009a0c8211ad93219d12ce7ec9.png",
+      "file_000000009fac82118895c32b93be2cd2.png",
+      "file_00000000b9e08211b800bf6060074a6e.png",
+      "file_00000000d868821195228e942771baff.png",
+      "file_00000000d8c081faa13279c069892194.png",
+      "file_00000000fae882118a82214b1fc9185f.png"
+    ]
+  };
+
+  Object.entries(tiers).forEach(([id, images]) => {
+    const tier = document.getElementById(id);
+    images.forEach(src => {
+      const card = document.createElement('div');
+      card.className = 'photo';
+      card.addEventListener('click', () => openFortune(src));
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = src;
+      img.loading = 'lazy';
+      card.appendChild(img);
+      tier.appendChild(card);
+    });
+  });
+
+  function openFortune(src) {
+    const f = fortunes[src];
+    if (!f) return;
+    document.getElementById('modalPhoto').src = src;
+    document.getElementById('modalEmoji').textContent = f.emoji;
+    document.getElementById('modalFortune').innerHTML = `<strong>${f.title}</strong>${f.message}`;
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Tinsel row
+  const tinselEl = document.getElementById('tinsel');
+  const tinselItems = ['🔴','🟡','🟢','🔵','🟠','🟣','⚪'];
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span');
+    s.textContent = tinselItems[i % tinselItems.length];
+    s.style.setProperty('--s', `${(Math.random()*1.5+1).toFixed(1)}s`);
+    s.style.setProperty('--sd', `-${(Math.random()*2).toFixed(1)}s`);
+    tinselEl.appendChild(s);
+  }
+
+  // Fireworks row
+  const fwEl = document.getElementById('fireworks');
+  const fwItems = ['🎆','🎇','✨','🎉','🥂','🎊','🎆','🎇','✨'];
+  fwItems.forEach((e, i) => {
+    const s = document.createElement('span');
+    s.textContent = e;
+    s.style.setProperty('--d', `${(Math.random()*1.5+1).toFixed(1)}s`);
+    s.style.setProperty('--delay', `-${(Math.random()*2).toFixed(1)}s`);
+    fwEl.appendChild(s);
+  });
+
+  // Twinkling background lights
+  const lightsEl = document.getElementById('lights');
+  const colors = ['#ff0000','#00cc00','#ffd700','#ff69b4','#00bfff','#ff8c00','#fff','#cc00cc'];
+  for (let i = 0; i < 90; i++) {
+    const l = document.createElement('div');
+    l.className = 'light';
+    const size = Math.random() * 7 + 3;
+    l.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --d:${(Math.random()*2.5+0.8).toFixed(1)}s;
+      --delay:-${(Math.random()*3).toFixed(1)}s;
+    `;
+    lightsEl.appendChild(l);
+  }
+
+  // Snowflakes
+  const snowChars = ['❄','❅','❆','*','·','❄'];
+  for (let i = 0; i < 55; i++) {
+    const s = document.createElement('div');
+    s.className = 'snowflake';
+    s.textContent = snowChars[Math.floor(Math.random()*snowChars.length)];
+    const dur = (Math.random() * 9 + 5).toFixed(1);
+    s.style.cssText = `
+      left:${Math.random()*100}vw;
+      font-size:${(Math.random()*1.2+0.5).toFixed(1)}rem;
+      animation-duration:${dur}s;
+      animation-delay:-${(Math.random()*12).toFixed(1)}s;
+      opacity:${(Math.random()*0.5+0.4).toFixed(1)};
+    `;
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
